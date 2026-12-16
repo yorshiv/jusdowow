@@ -385,6 +385,15 @@ footer{position:relative;z-index:2;background:var(--bg2);border-top:1px solid va
   .orb{display:none}
   .why-ring{animation:none}
 }
+
+/* creator form: submit state */
+.cr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cr-alert{display:none;margin-top:.9rem;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,107,107,.4);background:rgba(255,107,107,.07);color:#ffb3b3;font-size:.85rem;line-height:1.6}
+.cr-alert.show{display:block}
+.cr-spin{display:none;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:crspin .7s linear infinite}
+#crSubmit.loading .cr-spin{display:inline-block}
+#crSubmit[disabled]{opacity:.7;cursor:not-allowed;transform:none;box-shadow:none}
+@keyframes crspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -707,6 +716,53 @@ footer{position:relative;z-index:2;background:var(--bg2);border-top:1px solid va
 
 <div class="divider"></div>
 
+<!-- ═══════ SECTION 5: CREATOR REGISTRATION ═══════ -->
+<section class="pad" id="creator-registration">
+  <div class="eyebrow">Creator Registration</div>
+  <div class="contact-grid">
+    <div class="contact-info rv">
+      <h2 class="sec-title" style="max-width:none">Become a <span class="grad">Creator Partner</span></h2>
+      <p style="margin-top:1rem">Join our creator network and collaborate with growing brands across Ghaziabad and Delhi NCR. Get matched with brands that fit your niche, audience, and style.</p>
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem">
+        <div class="collab-check">Get matched with brands in your niche automatically</div>
+        <div class="collab-check">No cold pitching — we bring the brand to you</div>
+        <div class="collab-check">Transparent collaboration terms every time</div>
+        <div class="collab-check">Work with real local and national brands</div>
+        <div class="collab-check">Build your portfolio with paid collaborations</div>
+      </div>
+      <p style="color:var(--muted2);font-size:.82rem;margin-top:2rem;line-height:1.7">We'll contact you whenever a suitable brand collaboration matches your profile.</p>
+    </div>
+    <div class="rv2">
+      <form action="https://api.web3forms.com/submit" method="POST" class="c-form" id="creatorForm">
+        <input type="hidden" name="access_key" value="f2a9eff7-9aec-47ae-92f0-27fd7f497bed">
+        <input type="hidden" name="redirect" value="https://justdowow.com/thank-you">
+        <input type="hidden" name="subject" value="New Creator Registration — JUSTDOWOW">
+        <input type="hidden" name="from_name" value="JUSTDOWOW Creator Registration">
+        <input type="hidden" name="source" value="content_marketing_creator_registration">
+        <div class="cr-hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" id="cr-botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-row">
+          <div class="fg"><label for="cr-name">Full Name</label><input type="text" id="cr-name" name="name" placeholder="Your full name" required autocomplete="name"></div>
+          <div class="fg"><label for="cr-mobile">Mobile Number</label><input type="tel" id="cr-mobile" name="mobile" placeholder="+91 XXXXX XXXXX" required autocomplete="tel"></div>
+        </div>
+        <div class="fg" style="margin-top:.9rem"><label for="cr-email">Gmail Address</label><input type="email" id="cr-email" name="email" placeholder="you@gmail.com" required autocomplete="email"></div>
+        <div class="form-row" style="margin-top:.9rem">
+          <div class="fg"><label for="cr-insta">Instagram Username</label><input type="text" id="cr-insta" name="instagram" placeholder="@yourhandle"></div>
+          <div class="fg"><label for="cr-followers">Followers Count</label><input type="text" id="cr-followers" name="followers" placeholder="e.g. 50K"></div>
+        </div>
+        <div class="form-row" style="margin-top:.9rem">
+          <div class="fg"><label for="cr-cat">Content Category</label><select id="cr-cat" name="category"><option value="">Select niche…</option><option>Fashion &amp; Lifestyle</option><option>Food &amp; Cooking</option><option>Tech &amp; Gadgets</option><option>Travel</option><option>Fitness &amp; Health</option><option>Beauty &amp; Skincare</option><option>Business &amp; Finance</option><option>Education</option><option>Entertainment</option><option>Other</option></select></div>
+          <div class="fg"><label for="cr-city">City</label><input type="text" id="cr-city" name="city" placeholder="Your city" autocomplete="address-level2"></div>
+        </div>
+        <div class="fg" style="margin-top:.9rem"><label for="cr-msg">Tell Us About Your Content</label><textarea id="cr-msg" name="message" rows="3" placeholder="What kind of content do you create? What brands have you worked with?" required></textarea></div>
+        <div class="cr-alert" id="crAlert" role="alert" aria-live="assertive"></div>
+        <button type="submit" class="btn-p" id="crSubmit" style="width:100%;justify-content:center;border:none;margin-top:.9rem"><span class="cr-spin" aria-hidden="true"></span><span id="crLabel">Join Creator Network →</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ═══════ SECTION 4: FEATURED CREATORS ═══════ -->
 <section class="pad" id="creators">
   <div class="eyebrow">Featured Creators</div>
@@ -790,49 +846,6 @@ footer{position:relative;z-index:2;background:var(--bg2);border-top:1px solid va
         <span class="creator-badge">Instagram</span>
         <span class="creator-badge">YouTube</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ═══════ SECTION 5: CREATOR REGISTRATION ═══════ -->
-<section class="pad" id="creator-registration">
-  <div class="eyebrow">Creator Registration</div>
-  <div class="contact-grid">
-    <div class="contact-info rv">
-      <h2 class="sec-title" style="max-width:none">Become a <span class="grad">Creator Partner</span></h2>
-      <p style="margin-top:1rem">Join our creator network and collaborate with growing brands across Ghaziabad and Delhi NCR. Get matched with brands that fit your niche, audience, and style.</p>
-      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem">
-        <div class="collab-check">Get matched with brands in your niche automatically</div>
-        <div class="collab-check">No cold pitching — we bring the brand to you</div>
-        <div class="collab-check">Transparent collaboration terms every time</div>
-        <div class="collab-check">Work with real local and national brands</div>
-        <div class="collab-check">Build your portfolio with paid collaborations</div>
-      </div>
-      <p style="color:var(--muted2);font-size:.82rem;margin-top:2rem;line-height:1.7">We'll contact you whenever a suitable brand collaboration matches your profile.</p>
-    </div>
-    <div class="rv2">
-      <form action="https://api.web3forms.com/submit" method="POST" class="c-form">
-        <input type="hidden" name="access_key" value="f2a9eff7-9aec-47ae-92f0-27fd7f497bed">
-        <input type="hidden" name="redirect" value="https://justdowow.com/thank-you">
-        <input type="hidden" name="subject" value="New Creator Registration — JUSTDOWOW">
-        <div class="form-row">
-          <div class="fg"><label for="cr-name">Full Name</label><input type="text" id="cr-name" name="name" placeholder="Your full name" required autocomplete="name"></div>
-          <div class="fg"><label for="cr-mobile">Mobile Number</label><input type="tel" id="cr-mobile" name="mobile" placeholder="+91 XXXXX XXXXX" required autocomplete="tel"></div>
-        </div>
-        <div class="fg" style="margin-top:.9rem"><label for="cr-email">Gmail Address</label><input type="email" id="cr-email" name="email" placeholder="you@gmail.com" required autocomplete="email"></div>
-        <div class="form-row" style="margin-top:.9rem">
-          <div class="fg"><label for="cr-insta">Instagram Username</label><input type="text" id="cr-insta" name="instagram" placeholder="@yourhandle"></div>
-          <div class="fg"><label for="cr-followers">Followers Count</label><input type="text" id="cr-followers" name="followers" placeholder="e.g. 50K"></div>
-        </div>
-        <div class="form-row" style="margin-top:.9rem">
-          <div class="fg"><label for="cr-cat">Content Category</label><select id="cr-cat" name="category"><option value="">Select niche…</option><option>Fashion &amp; Lifestyle</option><option>Food &amp; Cooking</option><option>Tech &amp; Gadgets</option><option>Travel</option><option>Fitness &amp; Health</option><option>Beauty &amp; Skincare</option><option>Business &amp; Finance</option><option>Education</option><option>Entertainment</option><option>Other</option></select></div>
-          <div class="fg"><label for="cr-city">City</label><input type="text" id="cr-city" name="city" placeholder="Your city" autocomplete="address-level2"></div>
-        </div>
-        <div class="fg" style="margin-top:.9rem"><label for="cr-msg">Tell Us About Your Content</label><textarea id="cr-msg" name="message" rows="3" placeholder="What kind of content do you create? What brands have you worked with?" required></textarea></div>
-        <button type="submit" class="btn-p" style="width:100%;justify-content:center;border:none;margin-top:.9rem"><span>Join Creator Network →</span></button>
-      </form>
     </div>
   </div>
 </section>
@@ -1146,6 +1159,50 @@ async function popupSubmit(){
     alert('Something went wrong. Please try again or contact us on WhatsApp.');
   }
 }
+
+/* Creator registration form — confirmed Web3Forms submission, then redirect */
+(function(){
+  const form=document.getElementById('creatorForm'); if(!form)return;
+  const btn=document.getElementById('crSubmit'), label=document.getElementById('crLabel'), box=document.getElementById('crAlert');
+  const THANK_YOU_URL='https://justdowow.com/thank-you';
+  let busy=false, done=false;
+  const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const okPhone=v=>{const c=v.replace(/[\s\-().]/g,'');return /^(\+?91|0)?[6-9]\d{9}$/.test(c)||/^\+\d{8,15}$/.test(c)};
+  const say=m=>{box.textContent=m;box.classList.add('show')};
+  const clear=()=>{box.textContent='';box.classList.remove('show')};
+  const setBusy=on=>{busy=on;btn.disabled=on;btn.classList.toggle('loading',on);btn.setAttribute('aria-busy',on);label.textContent=on?'Submitting…':'Join Creator Network →'};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(busy||done)return;
+    if(document.getElementById('cr-botcheck').checked)return;
+    clear();
+    const f=id=>document.getElementById(id);
+    const name=f('cr-name').value.trim(), mobile=f('cr-mobile').value.trim(), email=f('cr-email').value.trim(), msg=f('cr-msg').value.trim();
+    let bad=null, why='';
+    if(name.length<2){bad=f('cr-name');why='Please enter your full name.'}
+    else if(!okPhone(mobile)){bad=f('cr-mobile');why='Please enter a valid mobile number, e.g. 98765 43210.'}
+    else if(!EMAIL_RE.test(email)){bad=f('cr-email');why='Please enter a valid email address.'}
+    else if(!msg){bad=f('cr-msg');why='Please tell us a little about your content.'}
+    if(bad){say(why);bad.focus();return}
+    const fd=new FormData(form); fd.delete('botcheck'); fd.delete('redirect');
+    const payload=Object.fromEntries(fd.entries());
+    payload.page_url=location.href;
+    setBusy(true);
+    const ctrl=new AbortController(), t=setTimeout(()=>ctrl.abort(),20000);
+    try{
+      const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});
+      clearTimeout(t);
+      let data=null; try{data=await res.json()}catch(_){}
+      if(res.ok&&data&&data.success===true){
+        done=true; label.textContent='Submitted — redirecting…';
+        window.location.href=THANK_YOU_URL;
+      }else{throw new Error((data&&data.message)||'not accepted')}
+    }catch(err){
+      clearTimeout(t); setBusy(false);
+      say('Sorry — we couldn\u2019t submit your details just now. Your information is still here, so please try again, or message us on WhatsApp at +91 99900 66953.');
+    }
+  });
+})();
 </script>
 </body>
 </html>
